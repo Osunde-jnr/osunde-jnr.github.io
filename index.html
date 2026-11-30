@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osunde Samuel Agbogiezor — Junior Data Analyst</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #fbfaf7;
+      --ink: #16202a;
+      --muted: #4b5a68;
+      --border: #e3dfd5;
+      --accent: #1b365d;
+      --accent-hover: #122542;
+      --gold: #9a6b26;
+      --tag-bg: #eef2f7;
+      --tag-text: #1b365d;
+      --shadow: 0 8px 24px rgba(22, 32, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: -0.01em;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 244, 239, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Classic-Modern Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .avail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f3efe6;
+      border: 1px solid #dfd5c0;
+      color: #5c3f14;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #15803d;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      color: var(--ink);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+
+    .hero-summary {
+      margin: 0 0 20px;
+      color: var(--muted);
+      max-width: 78ch;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-outline {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover { border-color: #b8b2a4; background: #f3f0e8; }
+
+    .copy-feedback {
+      font-size: 0.84rem;
+      color: #15803d;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    /* Key Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .metric-value {
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    .section {
+      margin-top: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--ink);
+    }
+
+    .section-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Filter & Search Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { border-color: #9aa5b1; }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .search-box {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.88rem;
+      min-width: 230px;
+    }
+
+    /* Project Cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 540px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero { padding: 22px; }
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .project-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+    .finding {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .finding strong { color: var(--ink); }
+
+    .shot-frame {
+      margin: 0 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+
+    .shot-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      cursor: zoom-in;
+      background: #e9e5dc;
+    }
+
+    .shot-fallback {
+      display: none;
+      min-height: 155px;
+      padding: 18px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: repeating-linear-gradient(
+        -45deg,
+        #fbfaf7,
+        #fbfaf7 10px,
+        #f2efe8 10px,
+        #f2efe8 20px
+      );
+    }
+
+    .shot-frame.missing .shot-img { display: none; }
+    .shot-frame.missing .shot-fallback { display: flex; }
+
+    .shot-cap {
+      padding: 8px 12px;
+      font-size: 0.79rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #efece4;
+    }
+
+    .repo-link {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    .repo-link:hover { text-decoration: underline; }
+
+    .details-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .details-btn:hover { color: var(--ink); }
+
+    .details-panel {
+      display: none;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .details-panel.open { display: block; }
+    .details-panel ul { margin: 6px 0 0; padding-left: 18px; }
+    .details-panel li { margin-bottom: 4px; }
+
+    /* Two-column classic grid for Stack & Practical Impact */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      color: var(--ink);
+    }
+
+    .info-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .info-list li { margin-bottom: 8px; }
+    .info-list strong { color: var(--ink); }
+
+    .empty-state {
+      display: none;
+      background: var(--surface);
+      border: 1px dashed #c7c1b4;
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Lightbox Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.84);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-box {
+      max-width: 920px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-img {
+      display: block;
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      background: #0f172a;
+    }
+
+    footer {
+      margin-top: 42px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">Osunde Samuel Agbogiezor</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#capabilities">Stack &amp; Impact</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div class="avail-badge">
+        <span class="dot" aria-hidden="true"></span>
+        Junior Data Analyst · Remote · Start Immediately · Europe (UTC+1) Overlap
+      </div>
+      <h1>Osunde Samuel Agbogiezor</h1>
+      <div class="hero-subtitle">Turning Raw Data Into Clear Dashboards, Queries &amp; Decision Insights</div>
+      <p class="hero-summary">
+        Junior Data Analyst skilled in SQL (PostgreSQL), Python data visualization, Power BI, and Excel, with hands-on
+        experience building automated reporting systems and analyzing real job-market datasets across tens and hundreds of
+        thousands of records. Available for remote Junior Data Analyst and Data Analyst Internship roles.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">Explore Data Projects</a>
+        <a class="btn btn-outline" href="https://github.com/Osunde-jnr" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/osunde-samuel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <button class="btn btn-outline" type="button" onclick="copyText('osundesamuelagbogiezor@gmail.com', 'Email copied')">
+          Copy Email
+        </button>
+        <button class="btn btn-outline" type="button" onclick="copyPortfolioUrl()">
+          Copy Portfolio Link
+        </button>
+      </div>
+      <div class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="metrics" aria-label="Portfolio highlights">
+      <div class="metric-card">
+        <div class="metric-value">478,000</div>
+        <div class="metric-label">Job postings analyzed in Power BI</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">32,000</div>
+        <div class="metric-label">Rows queried in SQL &amp; charted in Python</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">~32,000</div>
+        <div class="metric-label">Postings cleaned &amp; modeled in Excel</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-value">UTC+1</div>
+        <div class="metric-label">Remote overlap with European teams</div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-header">
+        <h2>Data Analysis Projects</h2>
+        <span class="section-note">Filter by tool or search by skill, metric, or workflow</span>
+      </div>
+
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Filter projects by tool">
+          <button class="filter-btn active" type="button" onclick="setToolFilter('All', this)">All Projects (4)</button>
+          <button class="filter-btn" type="button" onclick="setToolFilter('SQL', this)">SQL</button>
+          <button class="filter-btn" type="button" onclick="setToolFilter('Python', this)">Python</button>
+          <button class="filter-btn" type="button" onclick="setToolFilter('Power BI', this)">Power BI</button>
+          <button class="filter-btn" type="button" onclick="setToolFilter('Excel', this)">Excel</button>
+        </div>
+        <input
+          id="searchInput"
+          class="search-box"
+          type="search"
+          placeholder="Search SQL, Python, DAX, Excel..."
+          oninput="applyFilters()"
+        />
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- 1. SQL -->
+        <article class="project-card" data-tools="SQL" data-keywords="sql postgresql 2023 job market salary ctes subqueries joins skills">
+          <div>
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+            <h3>SQL Job Market Analysis (2023 Data)</h3>
+            <p class="finding">
+              <strong>Key Takeaway:</strong> Analyzed 32,000 job postings using CTEs, subqueries, and joins to map top-paying
+              roles, $200K+ skill sets, and high-ROI analyst skills.
+            </p>
+            <figure class="shot-frame">
+              <img
+                class="shot-img"
+                src="screenshots/sql-analysis.png"
+                alt="PostgreSQL queries and salary/skill analysis results"
+                onclick="openModal(this.src, this.alt)"
+                onerror="markMissing(this)"
+              />
+              <div class="shot-fallback">Add <strong>screenshots/sql-analysis.png</strong> to show your SQL query or results chart.</div>
+              <figcaption class="shot-cap">SQL analysis · 32,000 postings (click image to zoom)</figcaption>
+            </figure>
+          </div>
+          <div>
+            <div class="card-footer">
+              <a class="repo-link" href="PASTE_YOUR_SQL_REPO_URL_HERE" target="_blank" rel="noopener noreferrer">View SQL Repository →</a>
+              <button class="details-btn" type="button" onclick="togglePanel(this)">Technical details</button>
+            </div>
+            <div class="details-panel">
+              <ul>
+                <li>Identified top compensation tiers and recurring skills across high-paying remote/hybrid roles.</li>
+                <li>Structured multi-step CTEs and joins to keep analytical logic readable and reproducible.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. PYTHON (VISUALIZING SQL ANALYSIS) -->
+        <article class="project-card" data-tools="Python SQL" data-keywords="python visualization charts plotting sql analysis 2023 job market">
+          <div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">SQL Visualization</span>
+            </div>
+            <h3>Python Visualization of SQL Job Market Analysis</h3>
+            <p class="finding">
+              <strong>Key Takeaway:</strong> Used Python to visualize the findings from the SQL job market analysis—turning
+              query outputs on salary gaps, top roles, and skill demand into clear charts.
+            </p>
+            <figure class="shot-frame">
+              <img
+                class="shot-img"
+                src="screenshots/python-visualization.png"
+                alt="Python data visualizations of SQL job market findings"
+                onclick="openModal(this.src, this.alt)"
+                onerror="markMissing(this)"
+              />
+              <div class="shot-fallback">Add <strong>screenshots/python-visualization.png</strong> to show your Python charts of the SQL analysis.</div>
+              <figcaption class="shot-cap">Python charts visualizing SQL job market results (click image to zoom)</figcaption>
+            </figure>
+          </div>
+          <div>
+            <div class="card-footer">
+              <a class="repo-link" href="https://github.com/Osunde-jnr/Sql_2023_data_job_market_analysis" target="_blank" rel="noopener noreferrer">View Code &amp; Charts →</a>
+              <button class="details-btn" type="button" onclick="togglePanel(this)">Technical details</button>
+            </div>
+            <div class="details-panel">
+              <ul>
+                <li>Translated SQL analysis outputs into clean charts for fast visual comparison by hiring managers.</li>
+                <li>Highlights differences in pay and skill demand without requiring readers to parse raw tables.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. POWER BI -->
+        <article class="project-card" data-tools="Power BI" data-keywords="power bi dax power query 2024 data jobs dashboard slicers drill-through maps">
+          <div>
+            <div class="tags">
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Power Query</span>
+            </div>
+            <h3>Data Jobs Dashboard (2024 Data)</h3>
+            <p class="finding">
+              <strong>Key Takeaway:</strong> Built an interactive dashboard across 478,000 job postings with DAX measures,
+              slicers, drill-throughs, and maps tracking pay and remote/hybrid trends.
+            </p>
+            <figure class="shot-frame">
+              <img
+                class="shot-img"
+                src="screenshots/powerbi-dashboard.gif"
+                alt="Power BI interactive dashboard for 2024 data jobs"
+                onclick="openModal(this.src, this.alt)"
+                onerror="markMissing(this)"
+              />
+              <div class="shot-fallback">Add <strong>screenshots/powerbi-dashboard.png</strong> to show your Power BI dashboard.</div>
+              <figcaption class="shot-cap">Power BI report · 478,000 postings (click image to zoom)</figcaption>
+            </figure>
+          </div>
+          <div>
+            <div class="card-footer">
+              <a class="repo-link" href="https://github.com/Osunde-jnr/PowerBI_2024_data_job_dashboard" target="_blank" rel="noopener noreferrer">View Power BI Repository →</a>
+              <button class="details-btn" type="button" onclick="togglePanel(this)">Technical details</button>
+            </div>
+            <div class="details-panel">
+              <ul>
+                <li>Cleaned and shaped data in Power Query and built DAX measures for median compensation and counts.</li>
+                <li>Designed slicers, bookmarks, maps, and drill-through pages showing senior and remote pay patterns.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. EXCEL -->
+        <article class="project-card" data-tools="Excel" data-keywords="excel formulas median countif trim proper substitute iferror dashboard 32000">
+          <div>
+            <div class="tags">
+              <span class="tag">Excel</span>
+              <span class="tag">Formulas &amp; KPIs</span>
+            </div>
+            <h3>Excel Data Science Job Market Dashboard</h3>
+            <p class="finding">
+              <strong>Key Takeaway:</strong> Cleaned ~32,000 job postings with formula logic and built an interactive KPI
+              dashboard with dynamic dropdowns for exploring roles, locations, and employment types.
+            </p>
+            <figure class="shot-frame">
+              <img
+                class="shot-img"
+                src="screenshots/excel-dashboard.gif"
+                alt="Excel interactive dashboard for data science job postings"
+                onclick="openModal(this.src, this.alt)"
+                onerror="markMissing(this)"
+              />
+              <div class="shot-fallback">Add <strong>screenshots/excel-dashboard.png</strong> to show your Excel dashboard.</div>
+              <figcaption class="shot-cap">Excel dashboard · ~32,000 postings (click image to zoom)</figcaption>
+            </figure>
+          </div>
+          <div>
+            <div class="card-footer">
+              <a class="repo-link" href="https://github.com/Osunde-jnr/Excel_projects" target="_blank" rel="noopener noreferrer">View Excel Repository →</a>
+              <button class="details-btn" type="button" onclick="togglePanel(this)">Technical details</button>
+            </div>
+            <div class="details-panel">
+              <ul>
+                <li>Standardized text and handled edge cases with TRIM, PROPER, SUBSTITUTE, and IFERROR.</li>
+                <li>Summarized metrics using MEDIAN and COUNTIF with dropdown controls, KPI cards, and charts.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-state" id="emptyState">
+        No data analysis projects match your current filter and search input.
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="section-header">
+        <h2>Core Stack &amp; Practical Reporting Impact</h2>
+        <span class="section-note">What I bring to a Junior Data Analyst or internship team</span>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3>Technical Toolkit</h3>
+          <ul class="info-list">
+            <li><strong>SQL (PostgreSQL):</strong> CTEs, subqueries, UNION, multi-table joins, and salary/skill aggregation.</li>
+            <li><strong>Python:</strong> Visualizing SQL analysis outputs clearly to communicate trends and comparisons.</li>
+            <li><strong>Power BI:</strong> Power Query data prep, DAX measures, slicers, bookmarks, maps, and drill-throughs.</li>
+            <li><strong>Excel:</strong> Data cleaning formulas, summary tables, KPI cards, and interactive dashboards.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h3>Operational &amp; Reporting Experience</h3>
+          <ul class="info-list">
+            <li><strong>Automated School Reporting:</strong> Built a report card system automating grades and remarks from C.A. and exam scores, reducing manual work for <strong>14 teachers</strong>.</li>
+            <li><strong>Church Operations Dashboards:</strong> Created financial and attendance dashboards with validation rules for error-checked leadership reporting.</li>
+            <li><strong>Engineering Contract Spreadsheets:</strong> Built formula-driven sheets that eliminated calculation errors on a major Nigerian Federal Government contract.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <div>
+        <strong>Osunde Samuel Agbogiezor</strong> · Junior Data Analyst · Remote (Europe UTC+1 overlap)
+      </div>
+      <div>
+        <a class="repo-link" href="mailto:osundesamuelagbogiezor@gmail.com">osundesamuelagbogiezor@gmail.com</a>
+        ·
+        <a class="repo-link" href="https://github.com/Osunde-jnr" target="_blank" rel="noopener noreferrer">GitHub</a>
+        ·
+        <a class="repo-link" href="https://www.linkedin.com/in/osunde-samuel/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="modal" id="imgModal" onclick="closeModalOnBackdrop(event)" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span id="modalTitle">Project Screenshot</span>
+        <button class="modal-close" type="button" onclick="closeModal()">Close</button>
+      </div>
+      <img class="modal-img" id="modalImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script>
+    let activeTool = 'All';
+
+    function setToolFilter(tool, btn) {
+      activeTool = tool;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const term = document.getElementById('searchInput').value.trim().toLowerCase();
+      let shown = 0;
+
+      document.querySelectorAll('#projectsGrid .project-card').forEach(card => {
+        const tools = card.getAttribute('data-tools').split(' ');
+        const haystack = (card.textContent + ' ' + card.getAttribute('data-keywords')).toLowerCase();
+        const matchesTool = activeTool === 'All' || tools.includes(activeTool);
+        const matchesSearch = !term || haystack.includes(term);
+        const visible = matchesTool && matchesSearch;
+
+        card.style.display = visible ? 'flex' : 'none';
+        if (visible) shown++;
+      });
+
+      document.getElementById('emptyState').style.display = shown === 0 ? 'block' : 'none';
+    }
+
+    function togglePanel(btn) {
+      const panel = btn.closest('.project-card').querySelector('.details-panel');
+      const open = panel.classList.toggle('open');
+      btn.textContent = open ? 'Hide details' : 'Technical details';
+    }
+
+    function markMissing(img) {
+      const frame = img.closest('.shot-frame');
+      if (frame) frame.classList.add('missing');
+    }
+
+    function openModal(src, alt) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalImg').alt = alt;
+      document.getElementById('modalTitle').textContent = alt;
+      document.getElementById('imgModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('imgModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'imgModal') closeModal();
+    }
+
+    function copyText(value, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(() => {
+          document.getElementById('copyFeedback').textContent = label + ' (' + value + ').';
+        });
+      }
+    }
+
+    function copyPortfolioUrl() {
+      const url = window.location.href;
+      copyText(url, 'Portfolio link copied');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
